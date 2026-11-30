@@ -1,41 +1,233 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="pt">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Alex Academy: cursos online e competências práticas.">
-<title>Alex Academy | Área do aluno</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Alex Academia | Formação Online</title>
+
 <style>
-:root{--navy:#10243a;--blue:#2457d6;--gold:#f2b544;--paper:#f5f7fb;--ink:#172235;--muted:#657187;--white:#fff;--green:#16835d}
-*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;color:var(--ink);background:var(--paper);line-height:1.55}header{background:#fff;border-bottom:1px solid #e7ebf2;position:sticky;top:0;z-index:5}.nav{max-width:1100px;margin:auto;padding:14px 20px;display:flex;align-items:center;justify-content:space-between;gap:16px}.brand{font-weight:900;font-size:1.25rem;color:var(--navy)}.brand span{color:var(--blue)}nav{display:flex;gap:18px;flex-wrap:wrap}nav a{color:var(--ink);text-decoration:none;font-weight:700;font-size:.92rem}.hero{background:linear-gradient(125deg,#10243a,#1d3d69);color:white;padding:62px 20px}.hero-inner{max-width:1100px;margin:auto;display:grid;grid-template-columns:1.25fr .75fr;gap:35px;align-items:center}.eyebrow{color:var(--gold);font-weight:800;text-transform:uppercase;letter-spacing:1.3px;font-size:.8rem}.hero h1{font-size:clamp(2.1rem,5vw,3.6rem);line-height:1.08;margin:12px 0}.hero p{color:#e0e8f4;max-width:650px;font-size:1.08rem}.hero-card{background:#ffffff12;border:1px solid #ffffff30;border-radius:18px;padding:26px}.hero-card strong{font-size:2rem;color:var(--gold);display:block}.wrap{max-width:1100px;margin:auto;padding:42px 20px}.section-title{color:var(--navy);font-size:1.8rem;margin:0 0 8px}.muted{color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.card,.panel{background:#fff;border:1px solid #e6ebf2;border-radius:16px;padding:22px;box-shadow:0 8px 24px #10243a08}.tag{display:inline-block;background:#eaf0ff;color:var(--blue);font-size:.78rem;font-weight:800;padding:4px 10px;border-radius:30px}.card h3{color:var(--navy);margin:12px 0 7px}.card p{color:var(--muted);font-size:.95rem}.btn{border:0;display:inline-block;background:var(--gold);color:#172235;text-decoration:none;padding:12px 18px;border-radius:9px;font-weight:800;cursor:pointer}.btn.blue{background:var(--blue);color:white}.btn.light{background:#eaf0ff;color:var(--blue)}.btn:disabled{opacity:.5;cursor:not-allowed}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}.portal{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}.field{display:block;margin:12px 0}.field label{display:block;font-weight:700;font-size:.9rem;margin-bottom:5px}.field input,.field select{width:100%;padding:12px;border:1px solid #d8deea;border-radius:9px;font:inherit;background:#fff}.notice{background:#fff7e2;border:1px solid #f1d58b;padding:13px 15px;border-radius:10px;color:#684d12;font-size:.9rem;margin:15px 0}.success{background:#e8f7ef;border:1px solid #b7e5cc;color:#145c3d;padding:12px;border-radius:10px;margin:12px 0}.hidden{display:none!important}.studentbar{display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap;background:#eaf0ff;padding:16px;border-radius:12px;margin:18px 0}.lesson{border-top:1px solid #edf0f5;padding:16px 0}.lesson h4{margin:0 0 5px;color:var(--navy)}.lesson p{margin:0;color:var(--muted)}footer{background:var(--navy);color:#dce5f2;text-align:center;padding:25px 18px;font-size:.9rem}footer b{color:white}
-@media(max-width:760px){.hero-inner,.grid,.portal{grid-template-columns:1fr}.hero{padding:48px 18px}.nav{align-items:flex-start;flex-direction:column}.wrap{padding:32px 18px}}
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f4f6fa;
+    color: #17243a;
+}
+
+header {
+    background: #102746;
+    color: white;
+    padding: 25px 15px;
+    text-align: center;
+}
+
+header h1 {
+    color: #e5bd59;
+    font-size: 30px;
+}
+
+header p {
+    margin-top: 8px;
+}
+
+nav {
+    background: #18395e;
+    padding: 14px;
+    text-align: center;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 10px;
+    font-size: 14px;
+}
+
+.hero {
+    padding: 65px 20px;
+    text-align: center;
+    background: linear-gradient(135deg, #102746, #28527a);
+    color: white;
+}
+
+.hero h2 {
+    font-size: 30px;
+    margin-bottom: 15px;
+}
+
+.hero p {
+    line-height: 1.7;
+    margin-bottom: 25px;
+}
+
+.btn {
+    display: inline-block;
+    background: #e5bd59;
+    color: #102746;
+    padding: 13px 25px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+section {
+    padding: 40px 20px;
+    text-align: center;
+}
+
+section h2 {
+    margin-bottom: 25px;
+    color: #102746;
+}
+
+.cursos {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 18px;
+    max-width: 1000px;
+    margin: auto;
+}
+
+.card {
+    background: white;
+    padding: 25px 18px;
+    border-radius: 10px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+}
+
+.card h3 {
+    color: #18395e;
+    margin-bottom: 12px;
+}
+
+.card p {
+    line-height: 1.5;
+    margin-bottom: 15px;
+}
+
+.card a {
+    color: #18395e;
+    font-weight: bold;
+}
+
+.sobre {
+    background: white;
+    line-height: 1.8;
+}
+
+.contacto {
+    background: #102746;
+    color: white;
+}
+
+.contacto h2 {
+    color: #e5bd59;
+}
+
+footer {
+    background: #091a2e;
+    color: white;
+    text-align: center;
+    padding: 20px;
+    font-size: 13px;
+}
 </style>
 </head>
+
 <body>
-<header><div class="nav"><div class="brand">Alex <span>Academy</span></div><nav><a href="#cursos">Cursos</a><a href="#inscricao">Inscrição</a><a href="#aluno">Área do aluno</a></nav></div></header>
-<section class="hero"><div class="hero-inner"><div><div class="eyebrow">Academia de formação online</div><h1>Aprender hoje,<br>transformar o amanhã.</h1><p>Formação prática em atendimento, restaurante e hotelaria. Aprende ao teu ritmo, a partir do telemóvel ou computador.</p><a class="btn" href="#inscricao">Inscrever-me</a></div><div class="hero-card"><strong>Alex Academy</strong><p>Competências que abrem portas. Cursos introdutórios, materiais de apoio e aprendizagem passo a passo.</p></div></div></section>
-<main>
-<section class="wrap" id="cursos"><h2 class="section-title">Cursos disponíveis</h2><p class="muted">Escolhe um curso para iniciar a tua inscrição.</p><div class="grid">
-<article class="card"><span class="tag">Atendimento</span><h3>Atendimento ao Cliente</h3><p>Comunicação profissional, acolhimento, reclamações e fidelização.</p><button class="btn light choose" data-course="Atendimento ao Cliente">Escolher curso</button></article>
-<article class="card"><span class="tag">Restaurante e Bar</span><h3>Restaurante e Bar</h3><p>Serviço de mesa, mise-en-place, higiene e organização do serviço.</p><button class="btn light choose" data-course="Restaurante e Bar">Escolher curso</button></article>
-<article class="card"><span class="tag">Hotelaria</span><h3>Operações Hoteleiras</h3><p>Introdução à recepção, quartos, lavandaria e qualidade hoteleira.</p><button class="btn light choose" data-course="Operações Hoteleiras">Escolher curso</button></article>
-</div></section>
-<section class="wrap" id="inscricao"><h2 class="section-title">Inscrição de aluno</h2><p class="muted">Preenche os teus dados para criar o teu perfil nesta demonstração.</p><div class="portal">
-<form class="panel" id="registerForm"><div class="field"><label for="fullName">Nome completo</label><input id="fullName" required maxlength="100" placeholder="O teu nome"></div><div class="field"><label for="phone">Telefone</label><input id="phone" required type="tel" maxlength="25" placeholder="Ex.: 84xxxxxxx"></div><div class="field"><label for="email">Email (opcional)</label><input id="email" type="email" maxlength="100" placeholder="nome@email.com"></div><div class="field"><label for="course">Curso pretendido</label><select id="course" required><option value="">Selecciona um curso</option><option>Atendimento ao Cliente</option><option>Restaurante e Bar</option><option>Operações Hoteleiras</option></select></div><button class="btn blue" type="submit">Criar perfil e entrar</button><div id="registerMessage" aria-live="polite"></div></form>
-<div class="panel"><h3 style="margin-top:0;color:var(--navy)">Já tens perfil?</h3><p class="muted">Entra usando o telefone que registaste neste navegador.</p><form id="loginForm"><div class="field"><label for="loginPhone">Telefone</label><input id="loginPhone" type="tel" required placeholder="Telefone usado na inscrição"></div><button class="btn" type="submit">Entrar na área do aluno</button><div id="loginMessage" aria-live="polite"></div></form><div class="notice"><b>Nota:</b> esta é uma versão demonstrativa. Os dados ficam guardados apenas neste navegador e não são enviados para a academia. Ainda não existe uma base de dados online nem autenticação segura.</div></div>
-</div></section>
-<section class="wrap hidden" id="aluno"><h2 class="section-title">Área do aluno</h2><div class="studentbar"><div><b id="studentName">Aluno</b><div class="muted" id="studentCourse"></div></div><button class="btn light" id="logout">Sair</button></div><div class="panel"><h3 style="color:var(--navy);margin-top:0">Aulas introdutórias</h3><p class="muted">Conteúdo de demonstração para mostrar como a área de aprendizagem será organizada.</p><div class="lesson"><h4>📘 Aula 1: Boas-vindas e objectivos</h4><p>Conhece o curso, os resultados esperados e como organizar o teu estudo.</p><div class="actions"><button class="btn light lessonBtn" data-lesson="1">Abrir aula</button></div><div class="lessonContent hidden" id="lesson1"><p><b>Actividade:</b> escreve três competências que gostarias de desenvolver durante este curso.</p></div></div><div class="lesson"><h4>📗 Aula 2: Princípios fundamentais</h4><p>Introdução aos conceitos essenciais do curso seleccionado.</p><div class="actions"><button class="btn light lessonBtn" data-lesson="2">Abrir aula</button></div><div class="lessonContent hidden" id="lesson2"><p><b>Actividade:</b> identifica uma situação do teu dia-a-dia em que podes aplicar o que aprendeste.</p></div></div><div class="lesson"><h4>📝 Actividade de revisão</h4><p>Regista as tuas respostas e revê os pontos principais das aulas.</p><div class="actions"><button class="btn light lessonBtn" data-lesson="3">Abrir actividade</button></div><div class="lessonContent hidden" id="lesson3"><p><b>Questão:</b> qual é a competência mais importante que levas deste módulo e porquê?</p><textarea style="width:100%;min-height:100px;padding:10px;border:1px solid #d8deea;border-radius:8px" placeholder="Escreve a tua resposta aqui (fica apenas neste dispositivo)"></textarea></div></div></div></section>
-</main><footer><b>Alex Academy</b><br>Aprender hoje, transformar o amanhã.<br><small>Plataforma demonstrativa. Cursos, preços e certificação serão confirmados antes do lançamento.</small></footer>
-<script>
-const $=id=>document.getElementById(id);const storageKey='alexAcademyDemoStudents';const activeKey='alexAcademyDemoActive';
-function getStudents(){try{return JSON.parse(localStorage.getItem(storageKey)||'{}')}catch(e){return {}}}
-function saveStudents(data){localStorage.setItem(storageKey,JSON.stringify(data))}
-function cleanPhone(v){return v.replace(/[^0-9+]/g,'').trim()}
-function showStudent(student){$('studentName').textContent=student.name;$('studentCourse').textContent='Curso: '+student.course;$('aluno').classList.remove('hidden');localStorage.setItem(activeKey,student.phone);$('aluno').scrollIntoView({behavior:'smooth',block:'start'})}
-function restoreStudent(){const phone=localStorage.getItem(activeKey);if(!phone)return;const student=getStudents()[phone];if(student)showStudent(student)}
-document.querySelectorAll('.choose').forEach(btn=>btn.addEventListener('click',()=>{$('course').value=btn.dataset.course;$('inscricao').scrollIntoView({behavior:'smooth'});$('fullName').focus()}));
-$('registerForm').addEventListener('submit',e=>{e.preventDefault();const phone=cleanPhone($('phone').value);if(phone.length<8){$('registerMessage').innerHTML='<div class="notice">Confirma o número de telefone.</div>';return}const students=getStudents();const student={name:$('fullName').value.trim(),phone,email:$('email').value.trim(),course:$('course').value};students[phone]=student;saveStudents(students);$('registerMessage').innerHTML='<div class="success">Perfil criado neste navegador. Bem-vindo(a) à Alex Academy!</div>';showStudent(student)});
-$('loginForm').addEventListener('submit',e=>{e.preventDefault();const phone=cleanPhone($('loginPhone').value);const student=getStudents()[phone];if(!student){$('loginMessage').innerHTML='<div class="notice">Não encontrámos esse telefone neste navegador. Faz primeiro a inscrição.</div>';return}$('loginMessage').innerHTML='<div class="success">Entrada realizada.</div>';showStudent(student)});
-$('logout').addEventListener('click',()=>{localStorage.removeItem(activeKey);$('aluno').classList.add('hidden');$('inscricao').scrollIntoView({behavior:'smooth'})});
-document.querySelectorAll('.lessonBtn').forEach(btn=>btn.addEventListener('click',()=>{$('lesson'+btn.dataset.lesson).classList.toggle('hidden');btn.textContent=$('lesson'+btn.dataset.lesson).classList.contains('hidden')?'Abrir aula':'Fechar aula'}));
-restoreStudent();
-</script></body></html>
+
+<header>
+    <h1>ALEX ACADEMIA</h1>
+    <p>Conhecimento que transforma vidas</p>
+</header>
+
+<nav>
+    <a href="#inicio">Início</a>
+    <a href="#cursos">Cursos</a>
+    <a href="#sobre">Sobre nós</a>
+    <a href="#contacto">Contacto</a>
+</nav>
+
+<div class="hero" id="inicio">
+    <h2>Bem-vindo à Alex Academia</h2>
+    <p>
+        Aprenda novas competências, desenvolva o seu talento
+        e prepare-se para novas oportunidades profissionais.
+    </p>
+    <a href="#cursos" class="btn">Explorar cursos</a>
+</div>
+
+<section id="cursos">
+    <h2>Os nossos cursos</h2>
+
+    <div class="cursos">
+
+        <div class="card">
+            <h3>Hotelaria e Turismo</h3>
+            <p>Conhecimentos fundamentais para o sector hoteleiro e turístico.</p>
+            <a href="#contacto">Saber mais</a>
+        </div>
+
+        <div class="card">
+            <h3>Restaurante e Bar</h3>
+            <p>Aprenda técnicas de atendimento, serviço de mesa e bar.</p>
+            <a href="#contacto">Saber mais</a>
+        </div>
+
+        <div class="card">
+            <h3>Operações Hoteleiras</h3>
+            <p>Desenvolva competências para trabalhar em unidades hoteleiras.</p>
+            <a href="#contacto">Saber mais</a>
+        </div>
+
+        <div class="card">
+            <h3>Informática Básica</h3>
+            <p>Aprenda ferramentas digitais essenciais para o trabalho.</p>
+            <a href="#contacto">Saber mais</a>
+        </div>
+
+        <div class="card">
+            <h3>Atendimento ao Cliente</h3>
+            <p>Desenvolva competências de comunicação e relacionamento.</p>
+            <a href="#contacto">Saber mais</a>
+        </div>
+
+        <div class="card">
+            <h3>Empreendedorismo</h3>
+            <p>Transforme ideias em pequenos negócios sustentáveis.</p>
+            <a href="#contacto">Saber mais</a>
+        </div>
+
+    </div>
+</section>
+
+<section class="sobre" id="sobre">
+    <h2>Sobre a Alex Academia</h2>
+    <p>
+        A Alex Academia é uma iniciativa de formação online
+        dedicada à partilha de conhecimentos, desenvolvimento
+        de competências e promoção de oportunidades de aprendizagem.
+        A nossa missão é tornar o conhecimento mais acessível.
+    </p>
+</section>
+
+<section class="contacto" id="contacto">
+    <h2>Comece hoje a sua aprendizagem!</h2>
+    <p>Entre em contacto connosco para obter informações sobre os cursos.</p>
+    <br>
+    <a class="btn" href="https://wa.me/258846874780">
+        Contactar pelo WhatsApp
+    </a>
+</section>
+
+<footer>
+    <p>© 2026 Alex Academia. Todos os direitos reservados.</p>
+    <p>Moçambique 🇲🇿</p>
+</footer>
+
+</body>
+</html>
