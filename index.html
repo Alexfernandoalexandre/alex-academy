@@ -3,137 +3,355 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Alex Academia | Formação Online</title>
+<title>Alex Academia | Conhecimento que transforma vidas</title>
+<meta name="description" content="Alex Academia: plataforma de formação online em Moçambique. Aprende, desenvolve competências e transforma o teu futuro.">
 
 <style>
+:root {
+  --navy: #071a36;
+  --navy2: #102b50;
+  --gold: #d9ad45;
+  --white: #ffffff;
+  --light: #f4f6fa;
+  --text: #273449;
+  --muted: #68758a;
+}
+
 * {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    font-family: Arial, sans-serif;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  scroll-behavior: smooth;
 }
 
 body {
-    background: #f4f6fa;
-    color: #17243a;
+  font-family: Arial, sans-serif;
+  color: var(--text);
+  background: var(--white);
+  line-height: 1.6;
 }
 
 header {
-    background: #102746;
-    color: white;
-    padding: 25px 15px;
-    text-align: center;
+  background: var(--navy);
+  color: white;
+  padding: 16px 6%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
 }
 
-header h1 {
-    color: #e5bd59;
-    font-size: 30px;
+.logo {
+  font-size: 25px;
+  font-weight: bold;
+  color: var(--gold);
 }
 
-header p {
-    margin-top: 8px;
+.logo span {
+  color: white;
 }
 
 nav {
-    background: #18395e;
-    padding: 14px;
-    text-align: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
 }
 
 nav a {
-    color: white;
-    text-decoration: none;
-    margin: 10px;
-    font-size: 14px;
+  color: white;
+  text-decoration: none;
+  font-size: 14px;
+}
+
+nav a:hover {
+  color: var(--gold);
 }
 
 .hero {
-    padding: 65px 20px;
-    text-align: center;
-    background: linear-gradient(135deg, #102746, #28527a);
-    color: white;
+  background: linear-gradient(120deg, #071a36, #173d68);
+  color: white;
+  padding: 95px 7%;
+  text-align: center;
 }
 
-.hero h2 {
-    font-size: 30px;
-    margin-bottom: 15px;
+.hero h1 {
+  font-size: clamp(32px, 6vw, 53px);
+  max-width: 850px;
+  margin: auto;
+  line-height: 1.2;
+}
+
+.hero h1 span {
+  color: var(--gold);
 }
 
 .hero p {
-    line-height: 1.7;
-    margin-bottom: 25px;
+  max-width: 680px;
+  margin: 22px auto;
+  color: #e2e8f0;
+  font-size: 17px;
 }
 
 .btn {
-    display: inline-block;
-    background: #e5bd59;
-    color: #102746;
-    padding: 13px 25px;
-    border-radius: 6px;
-    text-decoration: none;
-    font-weight: bold;
+  display: inline-block;
+  padding: 13px 25px;
+  background: var(--gold);
+  color: var(--navy);
+  text-decoration: none;
+  border-radius: 6px;
+  font-weight: bold;
+  margin: 8px 5px;
+  border: none;
+  cursor: pointer;
+}
+
+.btn:hover {
+  background: white;
+}
+
+.btn-outline {
+  border: 1px solid var(--gold);
+  color: white;
+  background: transparent;
 }
 
 section {
-    padding: 40px 20px;
-    text-align: center;
+  padding: 65px 7%;
 }
 
-section h2 {
-    margin-bottom: 25px;
-    color: #102746;
+.section-title {
+  text-align: center;
+  margin-bottom: 35px;
 }
 
-.cursos {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-    gap: 18px;
-    max-width: 1000px;
-    margin: auto;
+.section-title h2 {
+  color: var(--navy);
+  font-size: 30px;
 }
 
-.card {
-    background: white;
-    padding: 25px 18px;
-    border-radius: 10px;
-    box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+.section-title p {
+  color: var(--muted);
+  margin-top: 8px;
 }
 
-.card h3 {
-    color: #18395e;
-    margin-bottom: 12px;
+.about {
+  background: var(--light);
+  text-align: center;
 }
 
-.card p {
-    line-height: 1.5;
-    margin-bottom: 15px;
+.about-content {
+  max-width: 850px;
+  margin: auto;
 }
 
-.card a {
-    color: #18395e;
-    font-weight: bold;
+.about-content p {
+  margin: 15px 0;
 }
 
-.sobre {
-    background: white;
-    line-height: 1.8;
+.categories {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 18px;
 }
 
-.contacto {
-    background: #102746;
-    color: white;
+.category {
+  background: var(--light);
+  padding: 25px 15px;
+  border-radius: 10px;
+  text-align: center;
+  border-bottom: 3px solid var(--gold);
+  transition: .3s;
 }
 
-.contacto h2 {
-    color: #e5bd59;
+.category:hover {
+  transform: translateY(-5px);
+  background: #edf1f8;
+}
+
+.category .icon {
+  font-size: 35px;
+}
+
+.category h3 {
+  color: var(--navy);
+  font-size: 17px;
+  margin-top: 10px;
+}
+
+.course-section {
+  background: var(--light);
+}
+
+.search-box {
+  max-width: 550px;
+  margin: 0 auto 30px;
+}
+
+.search-box input {
+  width: 100%;
+  padding: 14px;
+  border: 1px solid #ccd3df;
+  border-radius: 7px;
+  font-size: 15px;
+}
+
+.courses {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 22px;
+}
+
+.course {
+  background: white;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 3px 12px rgba(0,0,0,.06);
+  transition: .3s;
+}
+
+.course:hover {
+  transform: translateY(-5px);
+}
+
+.course-top {
+  background: var(--navy2);
+  color: white;
+  padding: 25px;
+  text-align: center;
+  font-size: 35px;
+}
+
+.course-body {
+  padding: 20px;
+}
+
+.course-body h3 {
+  color: var(--navy);
+  margin-bottom: 10px;
+}
+
+.course-body p {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.tag {
+  display: inline-block;
+  background: #fff1ce;
+  color: #795400;
+  padding: 5px 10px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: bold;
+  margin: 12px 0;
+}
+
+.course-body button {
+  display: block;
+  width: 100%;
+  margin-top: 10px;
+}
+
+.benefits {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 20px;
+}
+
+.benefit {
+  text-align: center;
+  padding: 22px;
+}
+
+.benefit div {
+  font-size: 35px;
+}
+
+.benefit h3 {
+  color: var(--navy);
+  margin: 10px 0;
+}
+
+.trainers {
+  background: var(--light);
+  text-align: center;
+}
+
+.trainer-box {
+  max-width: 750px;
+  margin: auto;
+  background: white;
+  padding: 35px 25px;
+  border-radius: 12px;
+}
+
+.contact {
+  background: var(--navy);
+  color: white;
+  text-align: center;
+}
+
+.contact h2 {
+  color: var(--gold);
+  font-size: 30px;
+}
+
+.contact p {
+  margin: 15px auto;
+  max-width: 650px;
 }
 
 footer {
-    background: #091a2e;
-    color: white;
+  background: #041124;
+  color: white;
+  text-align: center;
+  padding: 25px 10px;
+  font-size: 13px;
+}
+
+footer span {
+  color: var(--gold);
+}
+
+.whatsapp {
+  position: fixed;
+  bottom: 20px;
+  right: 18px;
+  background: #20bd5a;
+  color: white;
+  padding: 13px 17px;
+  border-radius: 40px;
+  text-decoration: none;
+  font-weight: bold;
+  box-shadow: 0 3px 12px #0003;
+  z-index: 10;
+}
+
+.empty {
+  text-align: center;
+  grid-column: 1/-1;
+  padding: 20px;
+}
+
+@media(max-width:650px) {
+  header {
+    justify-content: center;
     text-align: center;
-    padding: 20px;
-    font-size: 13px;
+  }
+
+  nav {
+    justify-content: center;
+    gap: 13px;
+  }
+
+  .hero {
+    padding: 70px 6%;
+  }
+
+  section {
+    padding: 50px 6%;
+  }
 }
 </style>
 </head>
@@ -141,93 +359,348 @@ footer {
 <body>
 
 <header>
-    <h1>ALEX ACADEMIA</h1>
-    <p>Conhecimento que transforma vidas</p>
+  <div class="logo">ALEX <span>ACADEMIA</span></div>
+
+  <nav>
+    <a href="#inicio">Início</a>
+    <a href="#sobre">Sobre</a>
+    <a href="#categorias">Áreas</a>
+    <a href="#cursos">Cursos</a>
+    <a href="#formadores">Formadores</a>
+    <a href="#contacto">Contactos</a>
+  </nav>
 </header>
 
-<nav>
-    <a href="#inicio">Início</a>
-    <a href="#cursos">Cursos</a>
-    <a href="#sobre">Sobre nós</a>
-    <a href="#contacto">Contacto</a>
-</nav>
+<!-- INÍCIO -->
+<section class="hero" id="inicio">
+  <h1>O conhecimento abre portas para um <span>futuro melhor.</span></h1>
 
-<div class="hero" id="inicio">
-    <h2>Bem-vindo à Alex Academia</h2>
-    <p>
-        Aprenda novas competências, desenvolva o seu talento
-        e prepare-se para novas oportunidades profissionais.
-    </p>
-    <a href="#cursos" class="btn">Explorar cursos</a>
-</div>
+  <p>
+    Bem-vindo à Alex Academia, uma plataforma de formação
+    online criada para desenvolver competências, estimular
+    talentos e transformar vidas através da educação.
+  </p>
 
-<section id="cursos">
-    <h2>Os nossos cursos</h2>
-
-    <div class="cursos">
-
-        <div class="card">
-            <h3>Hotelaria e Turismo</h3>
-            <p>Conhecimentos fundamentais para o sector hoteleiro e turístico.</p>
-            <a href="#contacto">Saber mais</a>
-        </div>
-
-        <div class="card">
-            <h3>Restaurante e Bar</h3>
-            <p>Aprenda técnicas de atendimento, serviço de mesa e bar.</p>
-            <a href="#contacto">Saber mais</a>
-        </div>
-
-        <div class="card">
-            <h3>Operações Hoteleiras</h3>
-            <p>Desenvolva competências para trabalhar em unidades hoteleiras.</p>
-            <a href="#contacto">Saber mais</a>
-        </div>
-
-        <div class="card">
-            <h3>Informática Básica</h3>
-            <p>Aprenda ferramentas digitais essenciais para o trabalho.</p>
-            <a href="#contacto">Saber mais</a>
-        </div>
-
-        <div class="card">
-            <h3>Atendimento ao Cliente</h3>
-            <p>Desenvolva competências de comunicação e relacionamento.</p>
-            <a href="#contacto">Saber mais</a>
-        </div>
-
-        <div class="card">
-            <h3>Empreendedorismo</h3>
-            <p>Transforme ideias em pequenos negócios sustentáveis.</p>
-            <a href="#contacto">Saber mais</a>
-        </div>
-
-    </div>
+  <a href="#cursos" class="btn">Explorar cursos</a>
+  <a href="#contacto" class="btn btn-outline">Falar connosco</a>
 </section>
 
-<section class="sobre" id="sobre">
+<!-- SOBRE -->
+<section class="about" id="sobre">
+  <div class="section-title">
     <h2>Sobre a Alex Academia</h2>
+    <p>Educação, inovação e desenvolvimento profissional.</p>
+  </div>
+
+  <div class="about-content">
     <p>
-        A Alex Academia é uma iniciativa de formação online
-        dedicada à partilha de conhecimentos, desenvolvimento
-        de competências e promoção de oportunidades de aprendizagem.
-        A nossa missão é tornar o conhecimento mais acessível.
+      A Alex Academia é uma iniciativa de formação e
+      desenvolvimento de competências, orientada para
+      estudantes, trabalhadores e empreendedores.
     </p>
+
+    <p>
+      A nossa missão é facilitar o acesso ao conhecimento,
+      disponibilizando oportunidades de aprendizagem em
+      diferentes áreas profissionais.
+    </p>
+
+    <p>
+      Através de cursos online, materiais de estudo e
+      formadores autorizados, pretendemos contribuir para
+      o crescimento pessoal e profissional da sociedade.
+    </p>
+  </div>
 </section>
 
-<section class="contacto" id="contacto">
-    <h2>Comece hoje a sua aprendizagem!</h2>
-    <p>Entre em contacto connosco para obter informações sobre os cursos.</p>
-    <br>
-    <a class="btn" href="https://wa.me/258846874780">
-        Contactar pelo WhatsApp
+<!-- CATEGORIAS -->
+<section id="categorias">
+  <div class="section-title">
+    <h2>Áreas de Formação</h2>
+    <p>Descobre a área que corresponde aos teus objectivos.</p>
+  </div>
+
+  <div class="categories">
+
+    <div class="category">
+      <div class="icon">🏨</div>
+      <h3>Hotelaria e Turismo</h3>
+    </div>
+
+    <div class="category">
+      <div class="icon">🍽️</div>
+      <h3>Restaurante e Bar</h3>
+    </div>
+
+    <div class="category">
+      <div class="icon">💻</div>
+      <h3>Informática</h3>
+    </div>
+
+    <div class="category">
+      <div class="icon">📚</div>
+      <h3>Educação</h3>
+    </div>
+
+    <div class="category">
+      <div class="icon">📊</div>
+      <h3>Gestão</h3>
+    </div>
+
+    <div class="category">
+      <div class="icon">💼</div>
+      <h3>Empreendedorismo</h3>
+    </div>
+
+    <div class="category">
+      <div class="icon">🌍</div>
+      <h3>Línguas</h3>
+    </div>
+
+    <div class="category">
+      <div class="icon">🎯</div>
+      <h3>Desenvolvimento Pessoal</h3>
+    </div>
+
+  </div>
+</section>
+
+<!-- CURSOS -->
+<section class="course-section" id="cursos">
+
+  <div class="section-title">
+    <h2>Os Nossos Cursos</h2>
+    <p>Aprende ao teu ritmo e prepara-te para novas oportunidades.</p>
+  </div>
+
+  <div class="search-box">
+    <input
+      type="text"
+      id="search"
+      placeholder="Pesquisar curso..."
+      oninput="searchCourses()">
+  </div>
+
+  <div class="courses" id="courseList">
+
+    <div class="course" data-name="hotelaria e turismo">
+      <div class="course-top">🏨</div>
+      <div class="course-body">
+        <h3>Introdução à Hotelaria e Turismo</h3>
+        <p>Conhecimentos fundamentais sobre a indústria hoteleira e turística.</p>
+        <span class="tag">Pago</span>
+        <button class="btn" onclick="enrol('Introdução à Hotelaria e Turismo')">Tenho interesse</button>
+      </div>
+    </div>
+
+    <div class="course" data-name="restaurante e bar">
+      <div class="course-top">🍽️</div>
+      <div class="course-body">
+        <h3>Serviço de Restaurante e Bar</h3>
+        <p>Aprende princípios de atendimento, serviço de mesa e bar.</p>
+        <span class="tag">Pago</span>
+        <button class="btn" onclick="enrol('Serviço de Restaurante e Bar')">Tenho interesse</button>
+      </div>
+    </div>
+
+    <div class="course" data-name="informatica basica">
+      <div class="course-top">💻</div>
+      <div class="course-body">
+        <h3>Informática Básica</h3>
+        <p>Desenvolve competências essenciais para utilizar o computador.</p>
+        <span class="tag">Gratuito</span>
+        <button class="btn" onclick="enrol('Informática Básica')">Tenho interesse</button>
+      </div>
+    </div>
+
+    <div class="course" data-name="tecnicas de ensino">
+      <div class="course-top">📚</div>
+      <div class="course-body">
+        <h3>Técnicas de Ensino</h3>
+        <p>Conhece estratégias e métodos para melhorar a aprendizagem.</p>
+        <span class="tag">Pago</span>
+        <button class="btn" onclick="enrol('Técnicas de Ensino')">Tenho interesse</button>
+      </div>
+    </div>
+
+    <div class="course" data-name="administracao e gestao">
+      <div class="course-top">📊</div>
+      <div class="course-body">
+        <h3>Administração e Gestão</h3>
+        <p>Aprende fundamentos de organização e gestão de actividades.</p>
+        <span class="tag">Pago</span>
+        <button class="btn" onclick="enrol('Administração e Gestão')">Tenho interesse</button>
+      </div>
+    </div>
+
+    <div class="course" data-name="empreendedorismo">
+      <div class="course-top">💼</div>
+      <div class="course-body">
+        <h3>Empreendedorismo</h3>
+        <p>Transforma ideias em oportunidades de negócio.</p>
+        <span class="tag">Gratuito</span>
+        <button class="btn" onclick="enrol('Empreendedorismo')">Tenho interesse</button>
+      </div>
+    </div>
+
+    <div class="course" data-name="portugues e ingles">
+      <div class="course-top">🌍</div>
+      <div class="course-body">
+        <h3>Português e Inglês</h3>
+        <p>Desenvolve competências de comunicação em diferentes contextos.</p>
+        <span class="tag">Pago</span>
+        <button class="btn" onclick="enrol('Português e Inglês')">Tenho interesse</button>
+      </div>
+    </div>
+
+    <div class="course" data-name="comunicacao e atendimento">
+      <div class="course-top">🎯</div>
+      <div class="course-body">
+        <h3>Comunicação e Atendimento</h3>
+        <p>Melhora a comunicação e o relacionamento com clientes.</p>
+        <span class="tag">Gratuito</span>
+        <button class="btn" onclick="enrol('Comunicação e Atendimento')">Tenho interesse</button>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- BENEFÍCIOS -->
+<section>
+  <div class="section-title">
+    <h2>Porquê escolher a Alex Academia?</h2>
+    <p>Uma experiência de aprendizagem pensada para ti.</p>
+  </div>
+
+  <div class="benefits">
+
+    <div class="benefit">
+      <div>📱</div>
+      <h3>Aprendizagem Online</h3>
+      <p>Estuda através do teu telemóvel ou computador.</p>
+    </div>
+
+    <div class="benefit">
+      <div>🎓</div>
+      <h3>Diversidade de Cursos</h3>
+      <p>Explora diferentes áreas de formação.</p>
+    </div>
+
+    <div class="benefit">
+      <div>👨‍🏫</div>
+      <h3>Formadores</h3>
+      <p>Aprende com formadores autorizados pela academia.</p>
+    </div>
+
+    <div class="benefit">
+      <div>🏆</div>
+      <h3>Certificados</h3>
+      <p>Possibilidade de obter certificados da academia, conforme os critérios de conclusão.</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- FORMADORES -->
+<section class="trainers" id="formadores">
+  <div class="section-title">
+    <h2>Queres ser nosso formador?</h2>
+    <p>Partilha os teus conhecimentos e contribui para a formação de outras pessoas.</p>
+  </div>
+
+  <div class="trainer-box">
+    <p>
+      A Alex Academia pretende colaborar com profissionais
+      e formadores de diferentes áreas de conhecimento.
+    </p>
+
+    <a class="btn"
+       href="https://wa.me/258846874780?text=Ol%C3%A1%2C%20tenho%20interesse%20em%20ser%20formador%20na%20Alex%20Academia.">
+       Quero ser formador
     </a>
+  </div>
+</section>
+
+<!-- CONTACTOS -->
+<section class="contact" id="contacto">
+  <h2>Começa hoje a transformar o teu futuro!</h2>
+
+  <p>
+    Tens dúvidas sobre os nossos cursos ou pretendes
+    fazer uma inscrição? Estamos disponíveis para ajudar.
+  </p>
+
+  <a class="btn"
+     href="https://wa.me/258846874780?text=Ol%C3%A1%2C%20quero%20saber%20mais%20sobre%20a%20Alex%20Academia.">
+     Contactar pelo WhatsApp
+  </a>
+
+  <p>WhatsApp: +258 846 874 780</p>
 </section>
 
 <footer>
-    <p>© 2026 Alex Academia. Todos os direitos reservados.</p>
-    <p>Moçambique 🇲🇿</p>
+  <p>© <span id="year"></span> <span>ALEX ACADEMIA</span>.</p>
+  <p>Conhecimento que transforma vidas.</p>
+  <p>Todos os direitos reservados.</p>
 </footer>
+
+<a class="whatsapp"
+   href="https://wa.me/258846874780?text=Ol%C3%A1%2C%20Alex%20Academia!"
+   target="_blank">
+   WhatsApp
+</a>
+
+<script>
+document.getElementById("year").textContent =
+  new Date().getFullYear();
+
+function enrol(course) {
+  const message =
+    "Olá, Alex Academia! Tenho interesse em inscrever-me no curso: " +
+    course + ". Gostaria de receber mais informações.";
+
+  window.open(
+    "https://wa.me/258846874780?text=" +
+    encodeURIComponent(message),
+    "_blank"
+  );
+}
+
+function searchCourses() {
+  const search = document
+    .getElementById("search")
+    .value.toLowerCase();
+
+  const courses = document.querySelectorAll(".course");
+  let visible = 0;
+
+  courses.forEach(course => {
+    const name = course.dataset.name.toLowerCase();
+
+    if (name.includes(search)) {
+      course.style.display = "block";
+      visible++;
+    } else {
+      course.style.display = "none";
+    }
+  });
+
+  let empty = document.getElementById("empty");
+
+  if (visible === 0) {
+    if (!empty) {
+      empty = document.createElement("p");
+      empty.id = "empty";
+      empty.className = "empty";
+      empty.textContent = "Não foram encontrados cursos.";
+      document.getElementById("courseList").appendChild(empty);
+    }
+  } else if (empty) {
+    empty.remove();
+  }
+}
+</script>
 
 </body>
 </html>
