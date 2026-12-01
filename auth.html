@@ -1,282 +1,270 @@
 <!DOCTYPE html>
 <html lang="pt">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Entrar | Alex Academia</title>
+<title>Alex Academia | Entrar</title>
 
-    <style>
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
+<style>
+* {
+    box-sizing: border-box;
+}
 
-        body {
-            font-family: Arial, sans-serif;
-            background: #f3f6fb;
-            min-height: 100vh;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            padding: 20px;
-        }
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f3f6fb;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
 
-        .container {
-            background: white;
-            width: 100%;
-            max-width: 420px;
-            padding: 30px;
-            border-radius: 16px;
-            box-shadow: 0 8px 30px rgba(0,0,0,0.1);
-        }
+.container {
+    width: 100%;
+    max-width: 420px;
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 5px 25px #00000015;
+}
 
-        h1 {
-            text-align: center;
-            color: #163b70;
-            margin-bottom: 10px;
-        }
+h1 {
+    text-align: center;
+    color: #163b70;
+}
 
-        .subtitle {
-            text-align: center;
-            color: #666;
-            margin-bottom: 25px;
-        }
+.subtitle {
+    text-align: center;
+    color: #666;
+    margin-bottom: 25px;
+}
 
-        .tabs {
-            display: flex;
-            margin-bottom: 25px;
-            background: #eef2f8;
-            border-radius: 8px;
-            padding: 4px;
-        }
+.tabs {
+    display: flex;
+    gap: 5px;
+    background: #eef2f8;
+    padding: 5px;
+    border-radius: 8px;
+    margin-bottom: 25px;
+}
 
-        .tabs button {
-            width: 50%;
-            padding: 12px;
-            border: none;
-            cursor: pointer;
-            border-radius: 6px;
-            font-weight: bold;
-            background: transparent;
-        }
+.tabs button {
+    flex: 1;
+    padding: 12px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    background: transparent;
+    font-weight: bold;
+}
 
-        .tabs button.active {
-            background: #163b70;
-            color: white;
-        }
+.tabs button.active {
+    background: #163b70;
+    color: white;
+}
 
-        .form-group {
-            margin-bottom: 16px;
-        }
+.form-group {
+    margin-bottom: 15px;
+}
 
-        label {
-            display: block;
-            margin-bottom: 7px;
-            color: #333;
-            font-weight: bold;
-        }
+label {
+    display: block;
+    margin-bottom: 7px;
+    font-weight: bold;
+}
 
-        input {
-            width: 100%;
-            padding: 13px;
-            border: 1px solid #ccc;
-            border-radius: 8px;
-            font-size: 15px;
-        }
+input {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-size: 16px;
+}
 
-        input:focus {
-            outline: none;
-            border-color: #163b70;
-        }
+.submit-btn {
+    width: 100%;
+    padding: 14px;
+    background: #163b70;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
 
-        .submit-btn {
-            width: 100%;
-            padding: 14px;
-            background: #163b70;
-            color: white;
-            border: none;
-            border-radius: 8px;
-            font-size: 16px;
-            font-weight: bold;
-            cursor: pointer;
-        }
+.submit-btn:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
 
-        .submit-btn:hover {
-            background: #0e2a53;
-        }
+.hidden {
+    display: none !important;
+}
 
-        .message {
-            margin-top: 15px;
-            text-align: center;
-            font-size: 14px;
-            line-height: 1.5;
-        }
+#message {
+    text-align: center;
+    margin-top: 15px;
+    line-height: 1.5;
+    font-size: 14px;
+}
 
-        .back {
-            display: block;
-            text-align: center;
-            margin-top: 20px;
-            color: #163b70;
-            text-decoration: none;
-        }
-
-        .hidden {
-            display: none;
-        }
-    </style>
+.back {
+    display: block;
+    text-align: center;
+    margin-top: 20px;
+    color: #163b70;
+    text-decoration: none;
+}
+</style>
 </head>
 
 <body>
 
 <div class="container">
 
-    <h1>Alex Academia</h1>
+<h1>Alex Academia</h1>
 
-    <p class="subtitle">
-        Aprende, cresce e transforma o teu futuro.
-    </p>
+<p class="subtitle">
+Aprende, cresce e transforma o teu futuro.
+</p>
 
-    <div class="tabs">
-        <button id="loginTab" class="active" onclick="mostrarLogin()">
-            Entrar
-        </button>
+<div class="tabs">
 
-        <button id="registerTab" onclick="mostrarRegisto()">
-            Criar conta
-        </button>
-    </div>
+<button type="button" id="loginTab" class="active">
+Entrar
+</button>
 
-    <!-- FORMULARIO DE LOGIN -->
+<button type="button" id="registerTab">
+Criar conta
+</button>
 
-    <form id="loginForm">
+</div>
 
-        <div class="form-group">
-            <label for="loginEmail">Email</label>
-            <input
-                type="email"
-                id="loginEmail"
-                required
-                placeholder="O teu email"
-            >
-        </div>
+<form id="loginForm">
 
-        <div class="form-group">
-            <label for="loginPassword">Palavra-passe</label>
-            <input
-                type="password"
-                id="loginPassword"
-                required
-                placeholder="A tua palavra-passe"
-            >
-        </div>
+<div class="form-group">
+<label for="loginEmail">Email</label>
+<input type="email" id="loginEmail" required>
+</div>
 
-        <button type="submit" class="submit-btn">
-            Entrar na plataforma
-        </button>
+<div class="form-group">
+<label for="loginPassword">Palavra-passe</label>
+<input type="password" id="loginPassword" required>
+</div>
 
-    </form>
+<button type="submit" class="submit-btn">
+Entrar na plataforma
+</button>
 
-    <!-- FORMULARIO DE REGISTO -->
+</form>
 
-    <form id="registerForm" class="hidden">
+<form id="registerForm" class="hidden">
 
-        <div class="form-group">
-            <label for="nome">Nome completo</label>
-            <input
-                type="text"
-                id="nome"
-                required
-                placeholder="O teu nome completo"
-            >
-        </div>
+<div class="form-group">
+<label for="nome">Nome completo</label>
+<input type="text" id="nome" required>
+</div>
 
-        <div class="form-group">
-            <label for="telefone">Telefone</label>
-            <input
-                type="tel"
-                id="telefone"
-                placeholder="O teu número de telefone"
-            >
-        </div>
+<div class="form-group">
+<label for="telefone">Telefone</label>
+<input type="tel" id="telefone">
+</div>
 
-        <div class="form-group">
-            <label for="registerEmail">Email</label>
-            <input
-                type="email"
-                id="registerEmail"
-                required
-                placeholder="O teu email"
-            >
-        </div>
+<div class="form-group">
+<label for="registerEmail">Email</label>
+<input type="email" id="registerEmail" required>
+</div>
 
-        <div class="form-group">
-            <label for="registerPassword">Palavra-passe</label>
-            <input
-                type="password"
-                id="registerPassword"
-                required
-                minlength="6"
-                placeholder="Mínimo de 6 caracteres"
-            >
-        </div>
+<div class="form-group">
+<label for="registerPassword">Palavra-passe</label>
+<input type="password" id="registerPassword" minlength="6" required>
+</div>
 
-        <button type="submit" class="submit-btn">
-            Criar conta
-        </button>
+<button type="submit" class="submit-btn">
+Criar conta
+</button>
 
-    </form>
+</form>
 
-    <p id="message" class="message"></p>
+<p id="message"></p>
 
-    <a href="index.html" class="back">
-        ← Voltar à página inicial
-    </a>
+<a href="index.html" class="back">
+← Voltar à página inicial
+</a>
 
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <script>
-    const SUPABASE_URL = "https:rfjualdshkesfrhovmcq.supabase.co/rest.";
-    const SUPABASE_KEY = "sb_publishable_yPqVHN64vZhpt8r-iFE-gw_y2gVv6MK";
+document.addEventListener("DOMContentLoaded", function() {
 
-    const supabaseClient = supabase.createClient(
-        SUPABASE_URL,
-        SUPABASE_KEY
-    );
+const SUPABASE_URL = "COLOCA_AQUI_O_PROJECT_URL";
+const SUPABASE_KEY = "COLOCA_AQUI_A_TUA_ANON_PUBLIC";
 
-    const loginForm = document.getElementById("loginForm");
-    const registerForm = document.getElementById("registerForm");
-    const message = document.getElementById("message");
+const loginForm = document.getElementById("loginForm");
+const registerForm = document.getElementById("registerForm");
 
-    function mostrarLogin() {
-        loginForm.classList.remove("hidden");
-        registerForm.classList.add("hidden");
+const loginTab = document.getElementById("loginTab");
+const registerTab = document.getElementById("registerTab");
 
-        document.getElementById("loginTab").classList.add("active");
-        document.getElementById("registerTab").classList.remove("active");
+const message = document.getElementById("message");
 
-        message.textContent = "";
-    }
+function mostrarMensagem(texto) {
+    message.textContent = texto;
+}
 
-    function mostrarRegisto() {
-        loginForm.classList.add("hidden");
-        registerForm.classList.remove("hidden");
+function mostrarLogin() {
+    loginForm.classList.remove("hidden");
+    registerForm.classList.add("hidden");
 
-        document.getElementById("loginTab").classList.remove("active");
-        document.getElementById("registerTab").classList.add("active");
+    loginTab.classList.add("active");
+    registerTab.classList.remove("active");
 
-        message.textContent = "";
-    }
+    mostrarMensagem("");
+}
 
-    // REGISTO DE ALUNO
+function mostrarRegisto() {
+    loginForm.classList.add("hidden");
+    registerForm.classList.remove("hidden");
 
-    registerForm.addEventListener("submit", async function(event) {
-        event.preventDefault();
+    loginTab.classList.remove("active");
+    registerTab.classList.add("active");
 
-        message.textContent = "A criar a tua conta...";
+    mostrarMensagem("");
+}
+
+loginTab.addEventListener("click", mostrarLogin);
+registerTab.addEventListener("click", mostrarRegisto);
+
+if (!window.supabase) {
+    mostrarMensagem("Erro: não foi possível carregar o Supabase.");
+    return;
+}
+
+const supabaseClient = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_KEY
+);
+
+// REGISTO
+
+registerForm.addEventListener("submit", async function(event) {
+
+    event.preventDefault();
+
+    const botao = registerForm.querySelector("button");
+
+    botao.disabled = true;
+    botao.textContent = "A criar conta...";
+
+    mostrarMensagem("A processar o teu registo...");
+
+    try {
 
         const nome = document.getElementById("nome").value.trim();
         const telefone = document.getElementById("telefone").value.trim();
@@ -295,24 +283,41 @@
         });
 
         if (error) {
-            message.textContent = error.message;
-            return;
+            throw error;
         }
 
         if (data.session) {
+            mostrarMensagem("Conta criada com sucesso!");
             window.location.href = "index.html";
         } else {
-            message.textContent =
-                "Conta criada! Verifica o teu email para confirmar o registo.";
+            mostrarMensagem(
+                "Conta criada! Verifica o teu email para confirmar o registo."
+            );
         }
-    });
 
-    // LOGIN DE ALUNO
+    } catch (error) {
+        mostrarMensagem("Erro: " + error.message);
+    }
 
-    loginForm.addEventListener("submit", async function(event) {
-        event.preventDefault();
+    botao.disabled = false;
+    botao.textContent = "Criar conta";
 
-        message.textContent = "A iniciar sessão...";
+});
+
+// LOGIN
+
+loginForm.addEventListener("submit", async function(event) {
+
+    event.preventDefault();
+
+    const botao = loginForm.querySelector("button");
+
+    botao.disabled = true;
+    botao.textContent = "A entrar...";
+
+    mostrarMensagem("A iniciar sessão...");
+
+    try {
 
         const email = document.getElementById("loginEmail").value.trim();
         const password = document.getElementById("loginPassword").value;
@@ -323,13 +328,24 @@
         });
 
         if (error) {
-            message.textContent = error.message;
-            return;
+            throw error;
         }
 
+        mostrarMensagem("Login efectuado com sucesso!");
+
         window.location.href = "index.html";
-    });
+
+    } catch (error) {
+        mostrarMensagem("Erro: " + error.message);
+    }
+
+    botao.disabled = false;
+    botao.textContent = "Entrar na plataforma";
+
+});
+
+});
 </script>
 
 </body>
-</html>
+                                            </html>
