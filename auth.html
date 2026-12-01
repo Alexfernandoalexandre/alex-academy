@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Entrar | Alex Academia</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f3f6fb;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            width: 100%;
+            max-width: 420px;
+            padding: 30px;
+            border-radius: 16px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            text-align: center;
+            color: #163b70;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 25px;
+        }
+
+        .tabs {
+            display: flex;
+            margin-bottom: 25px;
+            background: #eef2f8;
+            border-radius: 8px;
+            padding: 4px;
+        }
+
+        .tabs button {
+            width: 50%;
+            padding: 12px;
+            border: none;
+            cursor: pointer;
+            border-radius: 6px;
+            font-weight: bold;
+            background: transparent;
+        }
+
+        .tabs button.active {
+            background: #163b70;
+            color: white;
+        }
+
+        .form-group {
+            margin-bottom: 16px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 7px;
+            color: #333;
+            font-weight: bold;
+        }
+
+        input {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            font-size: 15px;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #163b70;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 14px;
+            background: #163b70;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .submit-btn:hover {
+            background: #0e2a53;
+        }
+
+        .message {
+            margin-top: 15px;
+            text-align: center;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        .back {
+            display: block;
+            text-align: center;
+            margin-top: 20px;
+            color: #163b70;
+            text-decoration: none;
+        }
+
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Alex Academia</h1>
+
+    <p class="subtitle">
+        Aprende, cresce e transforma o teu futuro.
+    </p>
+
+    <div class="tabs">
+        <button id="loginTab" class="active" onclick="mostrarLogin()">
+            Entrar
+        </button>
+
+        <button id="registerTab" onclick="mostrarRegisto()">
+            Criar conta
+        </button>
+    </div>
+
+    <!-- FORMULARIO DE LOGIN -->
+
+    <form id="loginForm">
+
+        <div class="form-group">
+            <label for="loginEmail">Email</label>
+            <input
+                type="email"
+                id="loginEmail"
+                required
+                placeholder="O teu email"
+            >
+        </div>
+
+        <div class="form-group">
+            <label for="loginPassword">Palavra-passe</label>
+            <input
+                type="password"
+                id="loginPassword"
+                required
+                placeholder="A tua palavra-passe"
+            >
+        </div>
+
+        <button type="submit" class="submit-btn">
+            Entrar na plataforma
+        </button>
+
+    </form>
+
+    <!-- FORMULARIO DE REGISTO -->
+
+    <form id="registerForm" class="hidden">
+
+        <div class="form-group">
+            <label for="nome">Nome completo</label>
+            <input
+                type="text"
+                id="nome"
+                required
+                placeholder="O teu nome completo"
+            >
+        </div>
+
+        <div class="form-group">
+            <label for="telefone">Telefone</label>
+            <input
+                type="tel"
+                id="telefone"
+                placeholder="O teu número de telefone"
+            >
+        </div>
+
+        <div class="form-group">
+            <label for="registerEmail">Email</label>
+            <input
+                type="email"
+                id="registerEmail"
+                required
+                placeholder="O teu email"
+            >
+        </div>
+
+        <div class="form-group">
+            <label for="registerPassword">Palavra-passe</label>
+            <input
+                type="password"
+                id="registerPassword"
+                required
+                minlength="6"
+                placeholder="Mínimo de 6 caracteres"
+            >
+        </div>
+
+        <button type="submit" class="submit-btn">
+            Criar conta
+        </button>
+
+    </form>
+
+    <p id="message" class="message"></p>
+
+    <a href="index.html" class="back">
+        ← Voltar à página inicial
+    </a>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script>
+    const SUPABASE_URL = "COLOCA_AQUI_O_PROJECT_URL";
+    const SUPABASE_KEY = "COLOCA_AQUI_A_TUA_ANON_PUBLIC";
+
+    const supabaseClient = supabase.createClient(
+        SUPABASE_URL,
+        SUPABASE_KEY
+    );
+
+    const loginForm = document.getElementById("loginForm");
+    const registerForm = document.getElementById("registerForm");
+    const message = document.getElementById("message");
+
+    function mostrarLogin() {
+        loginForm.classList.remove("hidden");
+        registerForm.classList.add("hidden");
+
+        document.getElementById("loginTab").classList.add("active");
+        document.getElementById("registerTab").classList.remove("active");
+
+        message.textContent = "";
+    }
+
+    function mostrarRegisto() {
+        loginForm.classList.add("hidden");
+        registerForm.classList.remove("hidden");
+
+        document.getElementById("loginTab").classList.remove("active");
+        document.getElementById("registerTab").classList.add("active");
+
+        message.textContent = "";
+    }
+
+    // REGISTO DE ALUNO
+
+    registerForm.addEventListener("submit", async function(event) {
+        event.preventDefault();
+
+        message.textContent = "A criar a tua conta...";
+
+        const nome = document.getElementById("nome").value.trim();
+        const telefone = document.getElementById("telefone").value.trim();
+        const email = document.getElementById("registerEmail").value.trim();
+        const password = document.getElementById("registerPassword").value;
+
+        const { data, error } = await supabaseClient.auth.signUp({
+            email: email,
+            password: password,
+            options: {
+                data: {
+                    nome: nome,
+                    telefone: telefone
+                }
+            }
+        });
+
+        if (error) {
+            message.textContent = error.message;
+            return;
+        }
+
+        if (data.session) {
+            window.location.href = "index.html";
+        } else {
+            message.textContent =
+                "Conta criada! Verifica o teu email para confirmar o registo.";
+        }
+    });
+
+    // LOGIN DE ALUNO
+
+    loginForm.addEventListener("submit", async function(event) {
+        event.preventDefault();
+
+        message.textContent = "A iniciar sessão...";
+
+        const email = document.getElementById("loginEmail").value.trim();
+        const password = document.getElementById("loginPassword").value;
+
+        const { data, error } = await supabaseClient.auth.signInWithPassword({
+            email: email,
+            password: password
+        });
+
+        if (error) {
+            message.textContent = error.message;
+            return;
+        }
+
+        window.location.href = "index.html";
+    });
+</script>
+
+</body>
+</html>
